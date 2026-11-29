@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" width="1200" height="560" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Cloudflare dashboard sign-in through Entra ID, PIM and a privileged workstation</title>
+  <desc id="d">Six steps: sign in on the privileged workstation, activate the eligible PIM group membership, Entra checks app assignment and Conditional Access, Entra sends a SAML assertion with the email, Cloudflare Access validates it, and Cloudflare matches the member by email and applies the role from a Cloudflare member group. Entra decides whether you can sign in; Cloudflare decides what you can do.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2328">One admin sign-in, end to end</text>
+
+  <!-- layer bands -->
+  <rect x="20" y="64" width="770" height="34" rx="8" fill="#ddf4ff"/>
+  <text x="405" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#0a3069">Microsoft Entra ID decides whether you can sign in</text>
+  <rect x="804" y="64" width="376" height="34" rx="8" fill="#fff1e5"/>
+  <text x="992" y="86" text-anchor="middle" font-size="14" font-weight="600" fill="#953800">Cloudflare decides what you can do</text>
+
+  <g font-size="13" fill="#57606a" text-anchor="middle">
+    <!-- 1 -->
+    <rect x="20" y="114" width="180" height="250" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <circle cx="110" cy="146" r="16" fill="#1f2328"/><text x="110" y="151" fill="#fff" font-weight="700" font-size="14">1</text>
+    <text x="110" y="188" font-size="15" font-weight="700" fill="#1f2328">Privileged</text>
+    <text x="110" y="207" font-size="15" font-weight="700" fill="#1f2328">workstation</text>
+    <text x="110" y="240">Dedicated device,</text>
+    <text x="110" y="258">tagged in Entra</text>
+    <text x="110" y="288">Security key or</text>
+    <text x="110" y="306">passkey sign-in</text>
+    <!-- 2 -->
+    <rect x="216" y="114" width="180" height="250" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <circle cx="306" cy="146" r="16" fill="#1f2328"/><text x="306" y="151" fill="#fff" font-weight="700" font-size="14">2</text>
+    <text x="306" y="188" font-size="15" font-weight="700" fill="#1f2328">PIM for Groups</text>
+    <text x="306" y="207" font-size="15" font-weight="700" fill="#1f2328">activation</text>
+    <text x="306" y="240">Eligible member of</text>
+    <text x="306" y="258" font-family="ui-monospace, Menlo, monospace" fill="#1f2328">sg-cloudflare-admins</text>
+    <text x="306" y="288">Max ~2 h, justification,</text>
+    <text x="306" y="306">auth context → PAW</text>
+    <!-- 3 -->
+    <rect x="412" y="114" width="180" height="250" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <circle cx="502" cy="146" r="16" fill="#1f2328"/><text x="502" y="151" fill="#fff" font-weight="700" font-size="14">3</text>
+    <text x="502" y="188" font-size="15" font-weight="700" fill="#1f2328">Entra sign-in to</text>
+    <text x="502" y="207" font-size="15" font-weight="700" fill="#1f2328">Cloudflare app</text>
+    <text x="502" y="240">Assignment required:</text>
+    <text x="502" y="258">group is assigned ✓</text>
+    <text x="502" y="288">Conditional Access:</text>
+    <text x="502" y="306">PAW + strong auth ✓</text>
+    <!-- 4 -->
+    <rect x="608" y="114" width="180" height="250" rx="12" fill="#f6f8fa" stroke="#d0d7de"/>
+    <circle cx="698" cy="146" r="16" fill="#1f2328"/><text x="698" y="151" fill="#fff" font-weight="700" font-size="14">4</text>
+    <text x="698" y="188" font-size="15" font-weight="700" fill="#1f2328">SAML</text>
+    <text x="698" y="207" font-size="15" font-weight="700" fill="#1f2328">assertion</text>
+    <text x="698" y="240">NameID = UPN</text>
+    <text x="698" y="258">(email format)</text>
+    <text x="698" y="288">+ email claim,</text>
+    <text x="698" y="306">signed by Entra</text>
+    <!-- 5 -->
+    <rect x="804" y="114" width="180" height="250" rx="12" fill="#fffaf5" stroke="#ffc680"/>
+    <circle cx="894" cy="146" r="16" fill="#1f2328"/><text x="894" y="151" fill="#fff" font-weight="700" font-size="14">5</text>
+    <text x="894" y="188" font-size="15" font-weight="700" fill="#1f2328">Cloudflare</text>
+    <text x="894" y="207" font-size="15" font-weight="700" fill="#1f2328">Access (SSO)</text>
+    <text x="894" y="240" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#1f2328">&lt;team&gt;.cloudflare</text>
+    <text x="894" y="256" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#1f2328">access.com</text>
+    <text x="894" y="288">Checks signature,</text>
+    <text x="894" y="306">reads the email</text>
+    <!-- 6 -->
+    <rect x="1000" y="114" width="180" height="250" rx="12" fill="#fffaf5" stroke="#ffc680"/>
+    <circle cx="1090" cy="146" r="16" fill="#1f2328"/><text x="1090" y="151" fill="#fff" font-weight="700" font-size="14">6</text>
+    <text x="1090" y="188" font-size="15" font-weight="700" fill="#1f2328">Member</text>
+    <text x="1090" y="207" font-size="15" font-weight="700" fill="#1f2328">and role</text>
+    <text x="1090" y="240">Member matched</text>
+    <text x="1090" y="258">by that email</text>
+    <text x="1090" y="288">Member group</text>
+    <text x="1090" y="306">"Prod admins" →</text>
+    <text x="1090" y="324">Super Administrator</text>
+  </g>
+  <g stroke="#57606a" stroke-width="2" marker-end="url(#ar)">
+    <line x1="200" y1="240" x2="214" y2="240"/>
+    <line x1="396" y1="240" x2="410" y2="240"/>
+    <line x1="592" y1="240" x2="606" y2="240"/>
+    <line x1="788" y1="240" x2="802" y2="240"/>
+    <line x1="984" y1="240" x2="998" y2="240"/>
+  </g>
+
+  <!-- failure paths -->
+  <text x="20" y="410" font-size="16" font-weight="700" fill="#1f2328">Where it stops</text>
+  <g font-size="13" fill="#1f2328">
+    <rect x="20" y="424" width="372" height="112" rx="10" fill="#fff8f7" stroke="#ffcecb"/>
+    <text x="38" y="452" font-weight="700" fill="#a40e26">No active PIM membership</text>
+    <text x="38" y="476">Not assigned to the app, so Entra refuses</text>
+    <text x="38" y="496">the sign-in (AADSTS50105) before any</text>
+    <text x="38" y="516">SAML assertion is issued.</text>
+    <rect x="412" y="424" width="376" height="112" rx="10" fill="#fff8f7" stroke="#ffcecb"/>
+    <text x="430" y="452" font-weight="700" fill="#a40e26">Not on the privileged workstation</text>
+    <text x="430" y="476">Conditional Access blocks the sign-in, and</text>
+    <text x="430" y="496">the authentication context stops PIM</text>
+    <text x="430" y="516">activation from anywhere else.</text>
+    <rect x="804" y="424" width="376" height="112" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+    <text x="822" y="452" font-weight="700">Nothing syncs the two sides</text>
+    <text x="822" y="476">The Entra group gates sign-in. The Cloudflare</text>
+    <text x="822" y="496">member group grants the role. The email in</text>
+    <text x="822" y="516">the assertion is the only link between them.</text>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="1200" height="640" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Cloudflare account attack surface, before and after</title>
+  <desc id="d">Before: the daily laptop holds the password, TOTP seed, OAuth grants, API tokens and a signed-in session, and any of them reaches the Cloudflare account and its DNS, mail and certificates. After: the daily laptop holds nothing; admin access needs a privileged workstation and a time-limited PIM activation through Entra ID; CI uses narrow tokens and the break-glass login stays offline.</desc>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+  </defs>
+  <rect width="1200" height="640" fill="#ffffff"/>
+  <text x="600" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#1f2328">Who can reach your Cloudflare account?</text>
+
+  <!-- BEFORE -->
+  <rect x="20" y="64" width="570" height="556" rx="14" fill="#fff8f7" stroke="#ffcecb" stroke-width="2"/>
+  <text x="44" y="100" font-size="19" font-weight="700" fill="#a40e26">Before: one laptop holds every key</text>
+
+  <rect x="44" y="118" width="522" height="270" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="64" y="146" font-size="15" font-weight="600" fill="#1f2328">Daily laptop (email, browsing, AI coding agents)</text>
+  <g font-size="14" fill="#1f2328">
+    <rect x="64" y="162" width="482" height="36" rx="7" fill="#ffebe9"/>
+    <text x="80" y="185">Password manager: password and TOTP seed side by side</text>
+    <rect x="64" y="206" width="482" height="36" rx="7" fill="#ffebe9"/>
+    <text x="80" y="229">Wrangler / cf CLI OAuth grants with broad scopes</text>
+    <rect x="64" y="250" width="482" height="36" rx="7" fill="#ffebe9"/>
+    <text x="80" y="273">Long-lived API tokens in .env and config files</text>
+    <rect x="64" y="294" width="482" height="36" rx="7" fill="#ffebe9"/>
+    <text x="80" y="317">Signed-in dashboard session in the daily browser</text>
+    <rect x="64" y="338" width="482" height="36" rx="7" fill="#ffebe9"/>
+    <text x="80" y="361">An agent with a shell can read all of the above</text>
+  </g>
+  <line x1="305" y1="390" x2="305" y2="424" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="44" y="428" width="522" height="56" rx="10" fill="#1f2328"/>
+  <text x="305" y="462" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Cloudflare account · Super Administrator</text>
+  <g font-size="13" fill="#1f2328" text-anchor="middle">
+    <rect x="44" y="504" width="164" height="96" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="126" y="534" font-weight="700">DNS</text>
+    <text x="126" y="556">Redirect the site</text>
+    <text x="126" y="574">or its sign-in pages</text>
+    <rect x="223" y="504" width="164" height="96" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="305" y="534" font-weight="700">MX</text>
+    <text x="305" y="556">Receive or redirect</text>
+    <text x="305" y="574">the domain's mail</text>
+    <rect x="402" y="504" width="164" height="96" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="484" y="534" font-weight="700">Certificates</text>
+    <text x="484" y="556">Pass DNS validation,</text>
+    <text x="484" y="574">get a real TLS cert</text>
+  </g>
+
+  <!-- AFTER -->
+  <rect x="610" y="64" width="570" height="556" rx="14" fill="#f6fff8" stroke="#aceebb" stroke-width="2"/>
+  <text x="634" y="100" font-size="19" font-weight="700" fill="#116329">After: admin access needs several things at once</text>
+
+  <rect x="634" y="118" width="522" height="58" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-dasharray="6 5"/>
+  <text x="654" y="143" font-size="15" font-weight="600" fill="#1f2328">Daily laptop</text>
+  <text x="654" y="164" font-size="13" fill="#57606a">No tokens, no OAuth grants, no sessions, no saved password</text>
+
+  <rect x="634" y="196" width="250" height="96" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="759" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">Privileged workstation</text>
+  <text x="759" y="250" text-anchor="middle" font-size="13" fill="#57606a">Tagged device</text>
+  <text x="759" y="270" text-anchor="middle" font-size="13" fill="#57606a">Phishing-resistant key</text>
+  <rect x="906" y="196" width="250" height="96" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <text x="1031" y="226" text-anchor="middle" font-size="15" font-weight="600" fill="#1f2328">PIM for Groups</text>
+  <text x="1031" y="250" text-anchor="middle" font-size="13" fill="#57606a">Eligible, not standing</text>
+  <text x="1031" y="270" text-anchor="middle" font-size="13" fill="#57606a">≤ 2 h · justification</text>
+
+  <line x1="759" y1="294" x2="830" y2="334" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+  <line x1="1031" y1="294" x2="960" y2="334" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="634" y="338" width="522" height="56" rx="10" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="895" y="371" text-anchor="middle" font-size="15" font-weight="600" fill="#0a3069">Entra ID: app assignment + Conditional Access → SAML</text>
+  <line x1="895" y1="396" x2="895" y2="424" stroke="#57606a" stroke-width="2" marker-end="url(#ar)"/>
+  <rect x="634" y="428" width="522" height="56" rx="10" fill="#1f2328"/>
+  <text x="895" y="462" text-anchor="middle" font-size="16" font-weight="600" fill="#ffffff">Cloudflare account · role from a member group</text>
+  <g font-size="13" fill="#1f2328" text-anchor="middle">
+    <rect x="634" y="504" width="250" height="96" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="759" y="534" font-weight="700">Automation</text>
+    <text x="759" y="556">One token per job, one</text>
+    <text x="759" y="574">permission, an expiry</text>
+    <rect x="906" y="504" width="250" height="96" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="1031" y="534" font-weight="700">Break-glass login</text>
+    <text x="1031" y="556">Outside the SSO domain,</text>
+    <text x="1031" y="574">password + 2 keys offline</text>
+  </g>
+</svg>

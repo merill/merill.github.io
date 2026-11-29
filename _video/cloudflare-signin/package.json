@@ -1,0 +1,20 @@
+{
+  "name": "cloudflare-signin-video",
+  "private": true,
+  "description": "Remotion source for the animated sign-in walkthrough in the Cloudflare + Entra PIM post. Not part of the Jekyll build.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts SignInFlow out/cloudflare-signin-flow.mp4 --codec=h264 --crf=26",
+    "gif": "remotion render src/index.ts SignInFlow out/cloudflare-signin-flow.gif --codec=gif --every-nth-frame=2 --scale=0.6"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.547",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}
