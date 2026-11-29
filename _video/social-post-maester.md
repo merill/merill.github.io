@@ -28,7 +28,7 @@ My admin work already runs on a physical PAW, with separate admin accounts and P
 
 So I moved it to Entra ID, in three phases:
 
-1️⃣ SSO: Cloudflare dashboard sign-in through Entra ID (free on every Cloudflare plan since September 2025), plus a clean-up of old API tokens, OAuth grants and sessions
+1️⃣ SSO: Cloudflare dashboard sign-in through Entra ID (included on every Cloudflare plan since September 2025), plus a clean-up of old API tokens, OAuth grants and sessions
 2️⃣ PIM for Groups: no standing access, activate for two hours when you need it
 3️⃣ Optional: phishing-resistant sign-in, only from a PAW or a Global Secure Access compliant network
 
@@ -60,7 +60,7 @@ https://maester.cloud/blog/lock-down-cloudflare-with-entra-id
 3/ Whoever owns that login owns the DNS: redirect the site, read the mail, get a real TLS cert. My admin work already runs on a physical PAW with PIM. Cloudflare sat outside it.
 
 4/ The fix, in three phases:
-• SSO through Entra ID (free on every Cloudflare plan)
+• SSO through Entra ID (any Cloudflare plan)
 • PIM for Groups, no standing access
 • Optional: PAW or compliant network only
 Plus an offline break-glass login.

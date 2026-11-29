@@ -70,7 +70,7 @@ export const SocialCard: React.FC<{ square: boolean; site?: string; cta?: string
       <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: headline }}>
         <Icon name="cloudflare" size={square ? 64 : 52} />
         <div style={{ fontSize: square ? 26 : 22, fontWeight: 600, color: T.muted, flex: 1 }}>
-          {square ? "Free plan friendly" : "Free plan · Personal and small-business accounts"}
+          {square ? "Works on every Cloudflare plan" : "Works on every Cloudflare plan · Entra ID + PIM"}
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div style={{ textAlign: "right", lineHeight: 1.2 }}>
