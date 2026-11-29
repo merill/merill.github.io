@@ -20,12 +20,22 @@ export type DiagramProps = {
 
 export const CAPTION_H = 84;
 const FADE = 10;
+// Every GIF opens on the finished diagram, so the first frame (what link previews,
+// feed readers and paused or not-yet-playing images show) is never blank.
+export const POSTER = 45;
+const RESET = 12;
+export const LEAD = POSTER + RESET;
 
 export const AnimatedDiagram: React.FC<DiagramProps> = ({ svg, width, height, cues, captions }) => {
-  const frame = useCurrentFrame();
+  const raw = useCurrentFrame();
+  const frame = raw - LEAD;
+  const poster = raw < LEAD;
+  // Fade the finished diagram out over RESET frames before the build-up starts.
+  const posterOpacity = raw < POSTER ? 1 : interpolate(raw, [POSTER, LEAD], [1, 0], { extrapolateRight: "clamp" });
 
   const css = cues
     .map(({ id, at, out }) => {
+      if (poster) return `#${id}{opacity:${out != null ? 0 : posterOpacity.toFixed(3)}}`;
       let o = interpolate(frame, [at, at + FADE], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
       if (out != null) o *= interpolate(frame, [out, out + FADE], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
       const dy = (1 - Math.min(1, Math.max(0, (frame - at) / FADE))) * 10;
@@ -33,8 +43,8 @@ export const AnimatedDiagram: React.FC<DiagramProps> = ({ svg, width, height, cu
     })
     .join("");
 
-  const current = [...captions].reverse().find((c) => frame >= c.at);
-  const capOpacity = current ? interpolate(frame - current.at, [0, 8], [0, 1], { extrapolateRight: "clamp" }) : 0;
+  const current = poster ? captions[captions.length - 1] : [...captions].reverse().find((c) => frame >= c.at);
+  const capOpacity = poster ? posterOpacity : current ? interpolate(frame - current.at, [0, 8], [0, 1], { extrapolateRight: "clamp" }) : 0;
   const color = current?.tone === "bad" ? (MAESTER ? "#b91c1c" : "#a40e26") : current?.tone === "good" ? (MAESTER ? "#15803d" : "#116329") : MAESTER ? "#18181b" : "#1f2328";
 
   return (

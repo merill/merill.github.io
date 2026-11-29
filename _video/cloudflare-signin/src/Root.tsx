@@ -1,5 +1,5 @@
 import { Composition } from "remotion";
-import { AnimatedDiagram, CAPTION_H, type DiagramProps } from "./AnimatedDiagram";
+import { AnimatedDiagram, CAPTION_H, LEAD, type DiagramProps } from "./AnimatedDiagram";
 import { breakGlassPath, entraPimSigninFlow, lockdownBeforeAfter, lockdownPhases } from "./generated/diagrams";
 import { SocialCard, SOCIAL_FRAMES } from "./SocialCard";
 import { beforeAfter, breakGlass, phases, signInFlow } from "./timelines";
@@ -20,7 +20,7 @@ export const Root: React.FC = () => (
         key={id}
         id={id}
         component={AnimatedDiagram}
-        durationInFrames={t.frames}
+        durationInFrames={t.frames + LEAD}
         fps={30}
         width={d.width}
         height={d.height + CAPTION_H}
