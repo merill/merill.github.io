@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { icons } from "./generated/icons";
 
 // Social card for LinkedIn / X / Bluesky. Placeholders and public facts only.
@@ -48,14 +48,23 @@ export const SocialCard: React.FC<{ square: boolean }> = ({ square }) => {
       {/* top bar */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: headline }}>
         <Icon name="cloudflare" size={square ? 64 : 52} />
-        <div style={{ fontSize: square ? 26 : 22, fontWeight: 600, color: MUTED }}>Free plan · Personal and small-business accounts</div>
+        <div style={{ fontSize: square ? 26 : 22, fontWeight: 600, color: MUTED, flex: 1 }}>
+          {square ? "Free plan friendly" : "Free plan · Personal and small-business accounts"}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ textAlign: "right", lineHeight: 1.2 }}>
+            <div style={{ fontSize: square ? 26 : 21, fontWeight: 700 }}>Merill Fernando</div>
+            <div style={{ fontSize: square ? 22 : 17, fontWeight: 600, color: MUTED }}>merill.net</div>
+          </div>
+        </div>
       </div>
 
       {/* headline */}
       <div
         style={{
           marginTop: square ? 30 : 18,
-          fontSize: square ? 66 : 50,
+          fontSize: square ? 62 : 48,
+          width: square ? 640 : 820,
           lineHeight: 1.08,
           fontWeight: 800,
           letterSpacing: -1,
@@ -65,6 +74,28 @@ export const SocialCard: React.FC<{ square: boolean }> = ({ square }) => {
       >
         Whoever owns your Cloudflare login <span style={{ color: RED }}>owns your domain.</span>
       </div>
+
+      {/* Bitmoji: surprised during the threat scene, thumbs-up once it's locked down */}
+      {[
+        { src: "bitmoji-surprised.png", o: headline * gridOut },
+        { src: "bitmoji-check.png", o: lockIn },
+      ].map((b) =>
+        b.o > 0 ? (
+          <Img
+            key={b.src}
+            src={staticFile(b.src)}
+            style={{
+              position: "absolute",
+              right: square ? 40 : 44,
+              top: square ? 120 : 92,
+              width: square ? 330 : 250,
+              height: square ? 330 : 250,
+              opacity: b.o,
+              transform: `scale(${0.9 + 0.1 * b.o})`,
+            }}
+          />
+        ) : null
+      )}
 
       {/* scene B: what they get */}
       {gridOut > 0 && (
