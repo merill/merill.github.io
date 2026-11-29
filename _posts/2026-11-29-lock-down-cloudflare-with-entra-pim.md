@@ -12,6 +12,9 @@ tags:
 - conditionalaccess
 - breakglass
 categories: []
+# Moved to the Maester Cloud blog.
+redirect_to: https://maester.cloud/blog/lock-down-cloudflare-with-entra-id
+sitemap: false
 ---
 
 I recently moved my Cloudflare account off a password and an authenticator app and onto Microsoft Entra ID. This post covers why I did it and how, in three phases you can stop between.
