@@ -1,6 +1,6 @@
 # Post diagrams and animations
 
-Source for the diagrams in `_posts/2026-11-30-lock-down-cloudflare-with-entra-pim.md`.
+Source for the diagrams in `_posts/2026-11-29-lock-down-cloudflare-with-entra-pim.md`.
 Jekyll ignores this folder (it starts with `_`); only the generated SVG and GIF files in
 `images/uploads/2026/` are published.
 

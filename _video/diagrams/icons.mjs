@@ -54,6 +54,11 @@ export const ICONS = {
   mfa: { ms: "identity/03256-icon-service-Multi-Factor-Authentication.svg" },
   gsa: { ms: "identity/03309-icon-service-Entra-Global-Secure-Access.svg" },
   github: { simple: "github.svg", color: "#1f2328" },
+  database: { nucleo: [11, 3061] },
+  route: { nucleo: [74, 30011] },
+  sparkle: { nucleo: [56, 45022] },
+  tag: { nucleo: [9, 1341] },
+  workers: { simple: "cloudflareworkers.svg", color: "#F38020" },
   cloudflare: { simple: "cloudflare.svg", color: "#F38020" },
 };
 

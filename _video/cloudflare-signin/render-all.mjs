@@ -16,3 +16,11 @@ for (const [id, name] of Object.entries(jobs)) {
   );
   console.log(`rendered ${name}.gif`);
 }
+
+// Social cards: animated GIF plus a still of the last frame (also used as the post's og:image).
+const SOCIAL = "../../images/uploads/2026";
+for (const [id, name] of Object.entries({ SocialWide: "cloudflare-entra-social-wide", SocialSquare: "cloudflare-entra-social-square" })) {
+  execFileSync("npx", ["remotion", "render", "src/index.ts", id, `${SOCIAL}/${name}.gif`, "--codec=gif", "--every-nth-frame=2", "--log=error"], { stdio: "inherit" });
+  execFileSync("npx", ["remotion", "still", "src/index.ts", id, `${SOCIAL}/${name}.png`, "--frame=449", "--log=error"], { stdio: "inherit" });
+  console.log(`rendered ${name}.gif/.png`);
+}

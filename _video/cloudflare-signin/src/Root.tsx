@@ -1,6 +1,7 @@
 import { Composition } from "remotion";
 import { AnimatedDiagram, CAPTION_H, type DiagramProps } from "./AnimatedDiagram";
 import { breakGlassPath, entraPimSigninFlow, lockdownBeforeAfter, lockdownPhases } from "./generated/diagrams";
+import { SocialCard, SOCIAL_FRAMES } from "./SocialCard";
 import { beforeAfter, breakGlass, phases, signInFlow } from "./timelines";
 
 type Spec = { id: string; d: { width: number; height: number; svg: string }; t: Omit<DiagramProps, "svg" | "width" | "height"> & { frames: number } };
@@ -26,5 +27,7 @@ export const Root: React.FC = () => (
         defaultProps={{ svg: d.svg, width: d.width, height: d.height, cues: t.cues, captions: t.captions }}
       />
     ))}
+    <Composition id="SocialWide" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1200} height={627} defaultProps={{ square: false }} />
+    <Composition id="SocialSquare" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ square: true }} />
   </>
 );
