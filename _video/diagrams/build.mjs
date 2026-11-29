@@ -5,18 +5,24 @@
 //   _video/cloudflare-signin/src/generated/*.ts    animation variants for Remotion (gitignored)
 // Every element that animates is wrapped in <g id="...">. Elements marked
 // animOnly appear only in the animation variant.
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { icon } from "./icons.mjs";
+import { icon as rawIcon } from "./icons.mjs";
+const icon = (n, x, y, sz, o = {}) => rawIcon(n, x, y, sz, { ...o, accent: o.accent && ICON_ACCENT(o.accent), color: o.color ?? (GLASS && !["cloudflare", "workers", "github"].includes(n) ? "#18181b" : undefined) });
 
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(here, "../..");
-const OUT_STATIC = join(ROOT, "images/uploads/2026");
+const THEME = process.env.THEME ?? "github";
+const GLASS = THEME === "maester";
+const OUT_STATIC = process.env.OUT_STATIC ?? join(ROOT, "images/uploads/2026");
 const OUT_ANIM = join(here, "../cloudflare-signin/src/generated");
 
-const FONT = `-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`;
-const C = {
+const FONT = GLASS
+  ? `'Inter Variable', Inter, -apple-system, 'Segoe UI', system-ui, sans-serif`
+  : `-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif`;
+const MONO = GLASS ? `'Geist Mono Variable', ui-monospace, Menlo, monospace` : `ui-monospace, Menlo, monospace`;
+const GH = {
   ink: "#1f2328",
   muted: "#57606a",
   line: "#d0d7de",
@@ -41,23 +47,60 @@ const C = {
   orangeText: "#953800",
   yellowBg: "#fffbdd",
   yellowLine: "#e7d186",
+  card: "#ffffff",
+  cardLine: "#d0d7de",
+  onDark: "#ffffff",
+  onDarkAccent: "#4ac26b",
+  dark: "#1f2328",
+  p1Fill: "#f6fff8", p1Line: "#aceebb", p1Pill: "#dafbe1", p1Text: "#116329",
+  p2Fill: "#f5faff", p2Line: "#54aeff", p2Pill: "#ddf4ff", p2Text: "#0a3069",
+  p3Fill: "#fbf7ff", p3Line: "#d8b9ff", p3Pill: "#fbefff", p3Text: "#6639ba",
+  blockedBg: "#ffebe9",
 };
+// Maester Cloud design system (design.md / src/ui tokens): zinc monochrome,
+// near-black brand, green/red/amber only for state. Surfaces are translucent.
+const MAESTER = {
+  ink: "#18181b", muted: "#71717a", line: "#e4e4e7", soft: "rgba(244,244,245,0.72)",
+  red: "#dc2626", redText: "#b91c1c", redBg: "rgba(255,255,255,0.62)", redChip: "rgba(220,38,38,0.08)", redLine: "rgba(220,38,38,0.22)",
+  green: "#16a34a", greenText: "#15803d", greenBg: "rgba(255,255,255,0.62)", greenLine: "rgba(22,163,74,0.24)",
+  blue: "#18181b", blueBg: "rgba(24,24,27,0.05)", blueLine: "rgba(24,24,27,0.14)", blueText: "#18181b",
+  orange: "#3f3f46", orangeBg: "rgba(24,24,27,0.05)", orangeSoft: "rgba(255,255,255,0.7)", orangeLine: "rgba(24,24,27,0.14)", orangeText: "#18181b",
+  yellowBg: "rgba(255,255,255,0.55)", yellowLine: "rgba(24,24,27,0.12)",
+  card: "rgba(255,255,255,0.74)",
+  cardLine: "rgba(24,24,27,0.09)",
+  onDark: "#ffffff",
+  onDarkAccent: "#4ade80",
+  dark: "rgba(17,17,19,0.9)",
+  p1Fill: "rgba(255,255,255,0.7)", p1Line: "rgba(24,24,27,0.1)", p1Pill: "#111113", p1Text: "#ffffff",
+  p2Fill: "rgba(255,255,255,0.7)", p2Line: "rgba(24,24,27,0.1)", p2Pill: "#111113", p2Text: "#ffffff",
+  p3Fill: "rgba(255,255,255,0.45)", p3Line: "rgba(24,24,27,0.18)", p3Pill: "rgba(24,24,27,0.08)", p3Text: "#3f3f46",
+  blockedBg: "rgba(254,226,226,0.85)",
+};
+const C = GLASS ? MAESTER : GH;
+const FONT_DIR = process.env.FONT_DIR ?? join(here, "../cloudflare-signin/public");
+const b64 = (f) => readFileSync(join(FONT_DIR, f)).toString("base64");
+const FONT_FACE = GLASS
+  ? `<style>@font-face{font-family:'Inter Variable';font-weight:100 900;src:url(data:font/woff2;base64,${b64("inter.woff2")}) format('woff2')}@font-face{font-family:'Geist Mono Variable';font-weight:100 900;src:url(data:font/woff2;base64,${b64("geist-mono.woff2")}) format('woff2')}</style>`
+  : "";
+const ICON_ACCENT = (c) => (GLASS && [GH.blue, GH.orange].includes(c) ? "#71717a" : c);
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const t = (x, y, s, o = {}) =>
   `<text x="${x}" y="${y}"${o.anchor ? ` text-anchor="${o.anchor}"` : ""} font-size="${o.size ?? 13}"${
     o.weight ? ` font-weight="${o.weight}"` : ""
-  } fill="${o.fill ?? C.ink}"${o.mono ? ` font-family="ui-monospace, Menlo, monospace"` : ""}>${esc(s)}</text>`;
+  } fill="${o.fill ?? C.ink}"${o.mono ? ` font-family="${MONO}"` : ""}>${esc(s)}</text>`;
 const r = (x, y, w, h, o = {}) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx ?? 10}" fill="${o.fill ?? "#fff"}"${
-    o.stroke ? ` stroke="${o.stroke}" stroke-width="${o.sw ?? 1.5}"` : ""
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.rx ?? (GLASS ? 12 : 10)}" fill="${o.fill ?? C.card}"${
+    GLASS && o.fill !== "none" && !o.flat && o.opacity == null ? ` filter="url(#sh)"` : ""
+  }${
+    o.stroke ? ` stroke="${GLASS && o.stroke === C.line ? C.cardLine : o.stroke}" stroke-width="${o.sw ?? (GLASS ? 1 : 1.5)}"` : ""
   }${o.dash ? ` stroke-dasharray="${o.dash}"` : ""}${o.opacity != null ? ` opacity="${o.opacity}"` : ""}/>`;
 const arrow = (x1, y1, x2, y2, color = C.muted) =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2.5" marker-end="url(#ar)"/>`;
 
 class Doc {
-  constructor(w, h, title, desc) {
-    Object.assign(this, { w, h, title, desc, parts: [] });
+  constructor(w, h, title, desc, blobs = []) {
+    Object.assign(this, { w, h, title, desc, parts: [], blobs });
   }
   add(id, body, o = {}) {
     this.parts.push({ id, body, animOnly: !!o.animOnly });
@@ -71,8 +114,18 @@ class Doc {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${this.w} ${this.h}" width="${this.w}" height="${this.h}" role="img" aria-labelledby="t d" font-family="${FONT}">
 <title id="t">${esc(this.title)}</title>
 <desc id="d">${esc(this.desc)}</desc>
-<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.muted}"/></marker></defs>
-<rect width="${this.w}" height="${this.h}" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${C.muted}"/></marker>${
+      GLASS
+        ? `<filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#18181b" flood-opacity="0.07"/><feDropShadow dx="0" dy="1" stdDeviation="0.6" flood-color="#18181b" flood-opacity="0.06"/></filter><filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="60"/></filter>`
+        : ""
+    }</defs>${anim || !GLASS ? "" : FONT_FACE}
+<rect width="${this.w}" height="${this.h}" fill="${GLASS ? "#fafafa" : "#ffffff"}"/>${
+      GLASS
+        ? `<g filter="url(#blur)">${this.blobs
+            .map((b) => `<ellipse cx="${b[0]}" cy="${b[1]}" rx="${b[2]}" ry="${b[3]}" fill="${b[4]}" opacity="${b[5] ?? 1}"/>`)
+            .join("")}</g>`
+        : ""
+    }
 ${body}
 </svg>
 `;
@@ -87,6 +140,7 @@ function beforeAfter() {
     "Cloudflare account attack surface, before and after",
     "Before: the daily laptop holds the password and TOTP seed, OAuth grants, API tokens and a signed-in session, and an AI agent with a shell can read them; any of them reaches the Cloudflare account and its DNS, mail and certificates. After: the daily laptop holds nothing; admin access needs a privileged workstation and a time-limited PIM activation through Entra ID; automation uses narrow tokens and the break-glass login stays offline."
   );
+  d.blobs = [[300, 400, 270, 230, "#fca5a5", 0.32], [900, 400, 270, 230, "#86efac", 0.32], [600, 40, 420, 80, "#d4d4d8", 0.6]];
   d.add("title", t(600, 42, "Who can reach your Cloudflare account?", { anchor: "middle", size: 26, weight: 700 }));
 
   // BEFORE
@@ -113,15 +167,15 @@ function beforeAfter() {
     const y = 176 + i * 48;
     d.add(
       `b-row${i + 1}`,
-      r(64, y, 482, 40, { rx: 8, fill: C.redChip }) + icon(ic, 76, y + 8, 24, { accent: C.red }) + t(112, y + 25, label, { size: 14 })
+      r(64, y, 482, 40, { rx: 8, fill: C.redChip, flat: true }) + icon(ic, 76, y + 8, 24, { accent: C.red }) + t(112, y + 25, label, { size: 14 })
     );
   });
   d.add("b-arrow", arrow(305, 424, 305, 452));
   d.add(
     "b-cf",
-    r(44, 456, 522, 58, { fill: C.ink }) +
+    r(44, 456, 522, 58, { fill: C.dark }) +
       icon("cloudflare", 156, 466, 38) +
-      t(206, 492, "Cloudflare account · Super Administrator", { size: 16, weight: 600, fill: "#fff" })
+      t(206, 492, "Cloudflare account · Super Administrator", { size: 16, weight: 600, fill: C.onDark })
   );
   const impacts = [
     ["globe", "DNS", "Redirect the site", "or its sign-in pages"],
@@ -185,9 +239,9 @@ function beforeAfter() {
   d.add("a-arrow2", arrow(895, 420, 895, 452));
   d.add(
     "a-cf",
-    r(634, 456, 522, 58, { fill: C.ink }) +
+    r(634, 456, 522, 58, { fill: C.dark }) +
       icon("cloudflare", 720, 466, 38) +
-      t(770, 492, "Cloudflare · role from a member group", { size: 16, weight: 600, fill: "#fff" })
+      t(770, 492, "Cloudflare · role from a member group", { size: 16, weight: 600, fill: C.onDark })
   );
   d.add(
     "a-auto",
@@ -216,6 +270,7 @@ function signInFlow() {
     "Cloudflare dashboard sign-in through Entra ID, PIM and a privileged workstation",
     "Six steps: sign in on the privileged workstation, activate the eligible PIM group membership, Entra checks app assignment and Conditional Access, Entra sends a signed SAML assertion with the email, Cloudflare Access validates it, and Cloudflare matches the member by email and applies the role from a Cloudflare member group. Entra decides whether you can sign in; Cloudflare decides what you can do."
   );
+  d.blobs = [[310, 270, 330, 170, "#d4d4d8", 0.75], [990, 270, 230, 170, "#e4e4e7", 1], [400, 530, 330, 80, "#fca5a5", 0.28]];
   d.add("title", t(600, 42, "One admin sign-in, end to end", { anchor: "middle", size: 26, weight: 700 }));
   d.add(
     "band-entra",
@@ -244,8 +299,8 @@ function signInFlow() {
     let body =
       r(x, 120, 180, 290, { rx: 12, fill: c.cf ? C.orangeSoft : C.soft, stroke: c.cf ? C.orangeLine : C.line }) +
       `<circle cx="${x + 22}" cy="${142}" r="13" fill="${C.ink}"/>` +
-      t(x + 22, 147, String(i + 1), { anchor: "middle", fill: "#fff", weight: 700, size: 13 }) +
-      (c.phase ? r(x + 42, 131, 130, 22, { rx: 11, fill: c.phase.startsWith("Phase 3") ? "#fbefff" : C.blueBg }) + t(x + 107, 146, c.phase, { anchor: "middle", size: 11, weight: 600, fill: c.phase.startsWith("Phase 3") ? "#6639ba" : C.blueText }) : r(x + 42, 131, 130, 22, { rx: 11, fill: "#dafbe1" }) + t(x + 107, 146, "Phase 1", { anchor: "middle", size: 11, weight: 600, fill: C.greenText })) +
+      t(x + 22, 147, String(i + 1), { anchor: "middle", fill: C.onDark, weight: 700, size: 13 }) +
+      (() => { const ph = c.phase ?? "Phase 1"; const k = ph.startsWith("Phase 3") ? 3 : ph.startsWith("Phase 2") ? 2 : 1; return r(x + 42, 131, 130, 22, { rx: 11, fill: C[`p${k}Pill`], flat: true }) + t(x + 107, 146, ph, { anchor: "middle", size: 11, weight: 600, fill: C[`p${k}Text`] }); })() +
       icon(c.ic[0], cx - 44, 160, 44, { accent: C.blue }) +
       icon(c.ic[1], cx + 6, 166, 32, { accent: c.cf ? C.orange : C.blue }) +
       t(cx, 228, c.title[0], { anchor: "middle", size: 15, weight: 700 }) +
@@ -263,7 +318,7 @@ function signInFlow() {
   // animation-only blocked state on card 3, dimming 4-6
   d.add(
     "blocked",
-    r(409, 117, 186, 296, { rx: 14, fill: "#ffebe9", stroke: C.red, sw: 4 }) +
+    r(409, 117, 186, 296, { rx: 14, fill: C.blockedBg, stroke: C.red, sw: GLASS ? 2.5 : 4 }) +
       icon("xmark", 474, 150, 56, { color: C.red, accent: C.red }) +
       t(502, 238, "Not assigned", { anchor: "middle", size: 16, weight: 700, fill: C.redText }) +
       t(502, 258, "to the app", { anchor: "middle", size: 16, weight: 700, fill: C.redText }) +
@@ -271,7 +326,7 @@ function signInFlow() {
       t(502, 313, "membership, so", { anchor: "middle", fill: C.redText }) +
       t(502, 332, "Entra refuses", { anchor: "middle", fill: C.redText }) +
       t(502, 361, "AADSTS50105", { anchor: "middle", fill: C.redText, mono: true, size: 12 }) +
-      r(600, 112, 590, 306, { rx: 0, fill: "#ffffff", opacity: 0.75 }),
+      r(600, 112, 590, 306, { rx: 0, fill: GLASS ? "#fafafa" : "#ffffff", opacity: 0.75 }),
     { animOnly: true }
   );
 
@@ -301,6 +356,7 @@ function breakGlass() {
     "Cloudflare break-glass sign-in path",
     "If Entra ID, PIM or the privileged workstation is unavailable, an emergency Super Administrator whose email is outside the SSO domain signs in directly with an offline password and one of two security keys. Backup codes are stored offline. Drill it quarterly and check the login events."
   );
+  d.blobs = [[170, 330, 190, 200, "#d4d4d8", 0.75], [700, 330, 300, 150, "#e4e4e7", 1], [1095, 330, 120, 210, "#86efac", 0.25]];
   d.add("title", t(600, 42, "The break-glass path", { anchor: "middle", size: 26, weight: 700 }));
   d.add(
     "normal",
@@ -308,10 +364,10 @@ function breakGlass() {
       t(40, 94, "Normal path", { size: 14, weight: 700, fill: C.muted }) +
       icon("users", 40, 104, 24, { color: C.muted, accent: C.muted }) +
       t(70, 122, "@admins.contoso.com", { fill: C.muted }) +
-      t(210, 122, "→", { fill: C.muted }) +
-      icon("entra", 232, 104, 24) +
-      t(262, 122, "Entra ID (PIM + CA) → SAML →", { fill: C.muted }) +
-      icon("cloudflare", 452, 102, 28)
+      t(224, 122, "→", { fill: C.muted }) +
+      icon("entra", 246, 104, 24) +
+      t(276, 122, "Entra ID (PIM + CA) → SAML →", { fill: C.muted }) +
+      icon("cloudflare", 484, 102, 28)
   );
   d.add(
     "normal-broken",
@@ -361,11 +417,11 @@ function breakGlass() {
   d.add("arr3", arrow(772, 326, 800, 326));
   d.add(
     "admin",
-    r(802, 232, 190, 190, { rx: 12, fill: C.ink }) +
-      icon("shieldCheck", 877, 248, 40, { color: "#fff", accent: "#4ac26b" }) +
+    r(802, 232, 190, 190, { rx: 12, fill: C.dark }) +
+      icon("shieldCheck", 877, 248, 40, { color: C.onDark, accent: C.onDarkAccent }) +
       icon("cloudflare", 931, 238, 30) +
-      t(897, 316, "Super", { anchor: "middle", size: 15, weight: 700, fill: "#fff" }) +
-      t(897, 335, "Administrator", { anchor: "middle", size: 15, weight: 700, fill: "#fff" }) +
+      t(897, 316, "Super", { anchor: "middle", size: 15, weight: 700, fill: C.onDark }) +
+      t(897, 335, "Administrator", { anchor: "middle", size: 15, weight: 700, fill: C.onDark }) +
       t(897, 368, "Fix SSO, then", { anchor: "middle", fill: C.line }) +
       t(897, 387, "sign out", { anchor: "middle", fill: C.line })
   );
@@ -403,26 +459,27 @@ function phases() {
     "Three phases to lock down a Cloudflare account with Entra ID",
     "Phase 1: clean up tokens, OAuth grants and sessions, sign in to the Cloudflare dashboard through an Entra SAML app, and turn the old login into break-glass. Phase 2: gate the app with a PIM for Groups eligible membership. Phase 3, optional: require authentication context on activation, phishing-resistant authentication, and a privileged workstation or Global Secure Access compliant network. Later: move API access to GitHub Actions with approvals."
   );
+  d.blobs = [[210, 330, 230, 160, "#d4d4d8", 0.7], [600, 300, 230, 190, "#e4e4e7", 1], [990, 270, 230, 210, "#d4d4d8", 0.55]];
   d.add("title", t(600, 42, "Do it in phases", { anchor: "middle", size: 26, weight: 700 }));
   const cols = [
-    { x: 20, top: 190, fill: C.greenBg, line: C.greenLine, pill: "#dafbe1", pillText: C.greenText, n: "Phase 1", h: "SSO and clean-up", ics: ["cloudflare", "entra", "entApp"],
+    { x: 20, top: 190, fill: C.p1Fill, line: C.p1Line, pill: C.p1Pill, pillText: C.p1Text, n: "Phase 1", h: "SSO and clean-up", ics: ["cloudflare", "entra", "entApp"],
       b: ["Revoke old tokens, OAuth grants,", "and daily-laptop sessions", "Entra SAML app, assignment required", "Cloudflare dashboard SSO (free)", "Old login becomes break-glass"], need: "Any Entra ID tenant" },
-    { x: 410, top: 140, fill: "#f5faff", line: C.blueLine, pill: C.blueBg, pillText: C.blueText, n: "Phase 2", h: "Just-in-time with PIM", ics: ["pim", "msGroups", "hourglass"],
+    { x: 410, top: 140, fill: C.p2Fill, line: C.p2Line, pill: C.p2Pill, pillText: C.p2Text, n: "Phase 2", h: "Just-in-time with PIM", ics: ["pim", "msGroups", "hourglass"],
       b: ["Assign one group to the app", "Admins are eligible, never standing", "Activation ≤ 2 h with a reason", "Outside an activation, Entra", "refuses the sign-in"], need: "Entra ID P2" },
-    { x: 800, top: 90, fill: "#fbf7ff", line: "#d8b9ff", pill: "#fbefff", pillText: "#6639ba", n: "Phase 3 · optional", h: "Advanced controls", ics: ["ca", "devices", "gsa"],
+    { x: 800, top: 90, fill: C.p3Fill, line: C.p3Line, pill: C.p3Pill, pillText: C.p3Text, dash: GLASS ? "6 5" : undefined, n: "Phase 3 · optional", h: "Advanced controls", ics: ["ca", "devices", "gsa"],
       b: ["Phishing-resistant auth strength", "Authentication context on PIM", "activation", "Only from a privileged workstation", "or a GSA compliant network"], need: "Intune or Global Secure Access" },
   ];
   cols.forEach((c, i) => {
     const h = 456 - c.top;
-    let body = r(c.x, c.top, 380, h, { rx: 14, fill: c.fill, stroke: c.line, sw: 2 }) +
-      r(c.x + 20, c.top + 18, c.n.length * 8 + 24, 26, { rx: 13, fill: c.pill }) +
+    let body = r(c.x, c.top, 380, h, { rx: 14, fill: c.fill, stroke: c.line, sw: GLASS ? 1 : 2, dash: c.dash }) +
+      r(c.x + 20, c.top + 18, c.n.length * 8 + 24, 26, { rx: 13, fill: c.pill, flat: true }) +
       t(c.x + 32, c.top + 36, c.n, { size: 13, weight: 700, fill: c.pillText }) +
       t(c.x + 20, c.top + 74, c.h, { size: 19, weight: 700 });
-    c.ics.forEach((ic, j) => { body += icon(ic, c.x + 236 + j * 46, c.top + 14, 36, { accent: c.pillText }); });
+    c.ics.forEach((ic, j) => { body += icon(ic, c.x + 236 + j * 46, c.top + 14, 36, { accent: GLASS ? "#71717a" : c.pillText }); });
     let y = c.top + 104;
     c.b.forEach((l) => {
       const cont = /^[a-z(]/.test(l);
-      if (!cont) body += `<circle cx="${c.x + 26}" cy="${y - 5}" r="3" fill="${c.pillText}"/>`;
+      if (!cont) body += `<circle cx="${c.x + 26}" cy="${y - 5}" r="3" fill="${GLASS ? C.ink : c.pillText}"/>`;
       body += t(c.x + 38, y, l, { size: 14 });
       y += cont ? 20 : 24;
     });
@@ -447,6 +504,7 @@ const diagrams = {
 
 mkdirSync(OUT_ANIM, { recursive: true });
 let ts = "// Generated by _video/diagrams/build.mjs. Do not edit; gitignored.\n";
+ts += `export const THEME = ${JSON.stringify(THEME)};\n`;
 for (const [name, doc] of Object.entries(diagrams)) {
   writeFileSync(join(OUT_STATIC, `${name}.svg`), doc.render(false));
   const key = name.replace(/^cloudflare-/, "").replace(/-([a-z])/g, (_, c) => c.toUpperCase());

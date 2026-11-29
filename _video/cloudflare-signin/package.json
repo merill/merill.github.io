@@ -5,7 +5,8 @@
   "scripts": {
     "build:diagrams": "node ../diagrams/build.mjs",
     "studio": "npm run build:diagrams && remotion studio src/index.ts",
-    "render": "npm run build:diagrams && node render-all.mjs"
+    "render": "npm run build:diagrams && node render-all.mjs",
+    "render:maester": "THEME=maester npm run build:diagrams && THEME=maester node render-all.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",

@@ -28,6 +28,8 @@ export const Root: React.FC = () => (
       />
     ))}
     <Composition id="SocialWide" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1200} height={627} defaultProps={{ square: false }} />
+    <Composition id="SocialWideMaester" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1200} height={627} defaultProps={{ square: false, site: "maester.cloud", cta: "maester.cloud/blog →", theme: "maester" as const }} />
+    <Composition id="SocialSquareMaester" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ square: true, site: "maester.cloud", cta: "maester.cloud/blog →", theme: "maester" as const }} />
     <Composition id="SocialSquare" component={SocialCard} durationInFrames={SOCIAL_FRAMES} fps={30} width={1080} height={1080} defaultProps={{ square: true }} />
   </>
 );
