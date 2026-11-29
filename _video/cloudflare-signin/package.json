@@ -1,11 +1,11 @@
 {
-  "name": "cloudflare-signin-video",
+  "name": "post-diagrams",
   "private": true,
-  "description": "Remotion source for the animated sign-in walkthrough in the Cloudflare + Entra PIM post. Not part of the Jekyll build.",
+  "description": "Remotion source for the animated diagrams in the Cloudflare + Entra post. Not part of the Jekyll build.",
   "scripts": {
-    "studio": "remotion studio src/index.ts",
-    "render": "remotion render src/index.ts SignInFlow out/cloudflare-signin-flow.mp4 --codec=h264 --crf=26",
-    "gif": "remotion render src/index.ts SignInFlow out/cloudflare-signin-flow.gif --codec=gif --every-nth-frame=2 --scale=0.6"
+    "build:diagrams": "node ../diagrams/build.mjs",
+    "studio": "npm run build:diagrams && remotion studio src/index.ts",
+    "render": "npm run build:diagrams && node render-all.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.547",
@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@types/react": "18.3.12",
+    "simple-icons": "16.37.0",
     "typescript": "5.6.3"
   }
 }

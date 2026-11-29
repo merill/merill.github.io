@@ -1,13 +1,30 @@
 import { Composition } from "remotion";
-import { SignInFlow, TOTAL_FRAMES } from "./SignInFlow";
+import { AnimatedDiagram, CAPTION_H, type DiagramProps } from "./AnimatedDiagram";
+import { breakGlassPath, entraPimSigninFlow, lockdownBeforeAfter, lockdownPhases } from "./generated/diagrams";
+import { beforeAfter, breakGlass, phases, signInFlow } from "./timelines";
+
+type Spec = { id: string; d: { width: number; height: number; svg: string }; t: Omit<DiagramProps, "svg" | "width" | "height"> & { frames: number } };
+
+const SPECS: Spec[] = [
+  { id: "BeforeAfter", d: lockdownBeforeAfter, t: beforeAfter },
+  { id: "Phases", d: lockdownPhases, t: phases },
+  { id: "SignInFlow", d: entraPimSigninFlow, t: signInFlow },
+  { id: "BreakGlass", d: breakGlassPath, t: breakGlass },
+];
 
 export const Root: React.FC = () => (
-  <Composition
-    id="SignInFlow"
-    component={SignInFlow}
-    durationInFrames={TOTAL_FRAMES}
-    fps={30}
-    width={1280}
-    height={720}
-  />
+  <>
+    {SPECS.map(({ id, d, t }) => (
+      <Composition
+        key={id}
+        id={id}
+        component={AnimatedDiagram}
+        durationInFrames={t.frames}
+        fps={30}
+        width={d.width}
+        height={d.height + CAPTION_H}
+        defaultProps={{ svg: d.svg, width: d.width, height: d.height, cues: t.cues, captions: t.captions }}
+      />
+    ))}
+  </>
 );
