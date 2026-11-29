@@ -13,6 +13,7 @@ Jekyll ignores this folder (it starts with `_`); only the generated SVG and GIF 
     (override with `MSICONS`)
   - Cloudflare and GitHub logos: the `simple-icons` npm package
 - `cloudflare-signin/` is a Remotion project that animates each diagram into a GIF
+- `cloudflare-signin/public/` holds the Bitmoji poses used on the social cards.
   (timings and captions are in `src/timelines.ts`).
 
 Rebuild everything (Node 20+; Remotion downloads its own headless Chrome on first run):
