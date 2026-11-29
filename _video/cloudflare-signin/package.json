@@ -3,7 +3,7 @@
   "private": true,
   "description": "Remotion source for the animated diagrams in the Cloudflare + Entra post. Not part of the Jekyll build.",
   "scripts": {
-    "build:diagrams": "node ../diagrams/build.mjs",
+    "build:diagrams": "node ../diagrams/build.mjs && mkdir -p public && cp ../../assets/images/merill-profile.png public/avatar.png",
     "studio": "npm run build:diagrams && remotion studio src/index.ts",
     "render": "npm run build:diagrams && node render-all.mjs"
   },

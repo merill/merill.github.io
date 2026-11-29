@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { icons } from "./generated/icons";
 
 // Social card for LinkedIn / X / Bluesky. Placeholders and public facts only.
@@ -48,7 +48,19 @@ export const SocialCard: React.FC<{ square: boolean }> = ({ square }) => {
       {/* top bar */}
       <div style={{ display: "flex", alignItems: "center", gap: 14, opacity: headline }}>
         <Icon name="cloudflare" size={square ? 64 : 52} />
-        <div style={{ fontSize: square ? 26 : 22, fontWeight: 600, color: MUTED }}>Free plan · Personal and small-business accounts</div>
+        <div style={{ fontSize: square ? 26 : 22, fontWeight: 600, color: MUTED, flex: 1 }}>
+          {square ? "Free plan friendly" : "Free plan · Personal and small-business accounts"}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ textAlign: "right", lineHeight: 1.2 }}>
+            <div style={{ fontSize: square ? 26 : 21, fontWeight: 700 }}>Merill Fernando</div>
+            <div style={{ fontSize: square ? 22 : 17, fontWeight: 600, color: MUTED }}>merill.net</div>
+          </div>
+          <Img
+            src={staticFile("avatar.png")}
+            style={{ width: square ? 84 : 68, height: square ? 84 : 68, borderRadius: 999, border: "3px solid #f38020", background: "#f6f8fa" }}
+          />
+        </div>
       </div>
 
       {/* headline */}
