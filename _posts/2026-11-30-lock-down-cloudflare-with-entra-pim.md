@@ -30,6 +30,18 @@ Whoever controls your Cloudflare account controls your DNS. With that they can:
 
 If the same domain is the email domain for your Microsoft 365, GitHub or registrar accounts, your Cloudflare login is also the recovery path for all of them.
 
+DNS is only part of it. More people now run much of their stack on Cloudflare, often on the free tier, and each service adds to what the same login controls:
+
+- **Workers and Pages** run your site and APIs. Changing the code changes what every visitor runs, including your sign-in pages.
+- **R2, D1 and KV** hold files, databases and configuration. Whoever has the account can read, change or delete that data.
+- **Tunnels** connect a home lab or internal app to the internet. A new tunnel or route opens a path into your network.
+- **Zero Trust Access** protects internal apps. Edit a policy and the app is open to anyone.
+- **Email Routing** forwards mail for your domain, so redirecting one address takes one rule.
+- **Registrar** holds the domain itself. The account can unlock it and get the transfer code.
+- **Workers AI and AI Gateway** hold provider keys and run up usage on your bill.
+
+The more of these you use, the more a single Cloudflare login is worth to someone else.
+
 Most personal accounts are protected by a password and a TOTP code stored in the same password manager. The daily laptop also tends to hold `wrangler login` OAuth grants, API tokens in `.env` files, and a signed-in dashboard session. An AI coding agent with shell access on that laptop can read all of it.
 
 ![Before and after: the daily laptop holds every key; afterwards admin access goes through Entra ID with PIM, and the laptop holds nothing](/images/uploads/2026/cloudflare-lockdown-before-after.gif)
