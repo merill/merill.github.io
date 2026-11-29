@@ -1,5 +1,5 @@
 ---
-title: "Lock down your Cloudflare account with Entra ID: SSO first, then PIM"
+title: "Whoever owns your Cloudflare login owns your domain. Lock it down with Entra ID"
 description: "Whoever controls your Cloudflare account controls your DNS, your mail and your certificates. A phased guide for personal and small-business Cloudflare accounts on the free plan: dashboard sign-in through Entra ID, then just-in-time access with PIM for Groups, then optional advanced controls."
 date: 2026-11-30T06:00:00.000Z
 preview: ""
