@@ -286,7 +286,7 @@ function signInFlow() {
   );
 
   const cards = [
-    { phase: "Phase 3 · optional", ic: ["devices", "usb"], title: ["Privileged", "workstation"], lines: ["Dedicated device,", "tagged in Entra", "", "Security key or", "passkey sign-in"] },
+    { phase: "Phase 3 · advanced", ic: ["devices", "usb"], title: ["Privileged", "workstation"], lines: ["Dedicated device,", "tagged in Entra", "", "Security key or", "passkey sign-in"] },
     { phase: "Phase 2", ic: ["pim", "hourglass"], title: ["PIM for Groups", "activation"], lines: ["Eligible member of", "@sg-cloudflare-admins", "", "Max ~2 h, reason,", "auth context → PAW"] },
     { ic: ["entApp", "ca"], title: ["Entra sign-in to", "Cloudflare app"], lines: ["Assignment required:", "group is assigned ✓", "", "Conditional Access:", "MFA (later: PAW) ✓"] },
     { ic: ["entra", "badgeCheck"], title: ["SAML", "assertion"], lines: ["NameID = UPN", "(email format)", "", "+ email claim,", "signed by Entra"] },
@@ -457,17 +457,18 @@ function phases() {
     1200,
     540,
     "Three phases to lock down a Cloudflare account with Entra ID",
-    "Phase 1: clean up tokens, OAuth grants and sessions, sign in to the Cloudflare dashboard through an Entra SAML app, and turn the old login into break-glass. Phase 2: gate the app with a PIM for Groups eligible membership. Phase 3, optional: require authentication context on activation, phishing-resistant authentication, and a privileged workstation or Global Secure Access compliant network. Later: move API access to GitHub Actions with approvals."
+    "Phase 1: clean up tokens, OAuth grants and sessions, sign in to the Cloudflare dashboard through an Entra SAML app with phishing-resistant MFA, and turn the old login into break-glass. Phase 2: gate the app with a PIM for Groups eligible membership. Phase 3, advanced: require authentication context on activation, a compliant device that is a privileged access workstation (PAW), and a Global Secure Access (GSA) compliant network. Later: move API access to GitHub Actions with approvals."
   );
   d.blobs = [[210, 330, 230, 160, "#d4d4d8", 0.7], [600, 300, 230, 190, "#e4e4e7", 1], [990, 270, 230, 210, "#d4d4d8", 0.55]];
   d.add("title", t(600, 42, "Do it in phases", { anchor: "middle", size: 26, weight: 700 }));
   const cols = [
-    { x: 20, top: 190, fill: C.p1Fill, line: C.p1Line, pill: C.p1Pill, pillText: C.p1Text, n: "Phase 1", h: "SSO and clean-up", ics: ["cloudflare", "entra", "entApp"],
-      b: ["Revoke old tokens, OAuth grants,", "and daily-laptop sessions", "Entra SAML app, assignment required", "Cloudflare dashboard SSO (free)", "Old login becomes break-glass"], need: "Any Entra ID tenant" },
-    { x: 410, top: 140, fill: C.p2Fill, line: C.p2Line, pill: C.p2Pill, pillText: C.p2Text, n: "Phase 2", h: "Just-in-time with PIM", ics: ["pim", "msGroups", "hourglass"],
+    { x: 20, top: 170, fill: C.p1Fill, line: C.p1Line, pill: C.p1Pill, pillText: C.p1Text, n: "Phase 1", h: "SSO and clean-up", ics: ["cloudflare", "entra", "entApp"],
+      b: ["Revoke old tokens, OAuth grants,", "and daily-laptop sessions", "Entra SAML app, assignment required", "Cloudflare dashboard SSO (free)", "Phishing-resistant MFA", "Old login becomes break-glass"], need: "Any Entra ID tenant" },
+    { x: 410, top: 130, fill: C.p2Fill, line: C.p2Line, pill: C.p2Pill, pillText: C.p2Text, n: "Phase 2", h: "Just-in-time with PIM", ics: ["pim", "msGroups", "hourglass"],
       b: ["Assign one group to the app", "Admins are eligible, never standing", "Activation ≤ 2 h with a reason", "Outside an activation, Entra", "refuses the sign-in"], need: "Entra ID P2" },
-    { x: 800, top: 90, fill: C.p3Fill, line: C.p3Line, pill: C.p3Pill, pillText: C.p3Text, dash: GLASS ? "6 5" : undefined, n: "Phase 3 · optional", h: "Advanced controls", ics: ["ca", "devices", "gsa"],
-      b: ["Phishing-resistant auth strength", "Authentication context on PIM", "activation", "Only from a privileged workstation", "or a GSA compliant network"], need: "Intune or Global Secure Access" },
+    { x: 800, top: 90, fill: C.p3Fill, line: C.p3Line, pill: C.p3Pill, pillText: C.p3Text, dash: GLASS ? "6 5" : undefined, n: "Phase 3 · advanced", h: "Compliant device + PAW + GSA", ics: ["ca", "devices", "gsa"],
+      b: ["Require a compliant device", "Device filter: tagged PAW only", "Compliant network condition", "Auth context on PIM activation"],
+      note: ["PAW = privileged access workstation", "GSA = Global Secure Access network"], need: "Intune and Global Secure Access" },
   ];
   cols.forEach((c, i) => {
     const h = 456 - c.top;
@@ -483,6 +484,15 @@ function phases() {
       body += t(c.x + 38, y, l, { size: 14 });
       y += cont ? 20 : 24;
     });
+    if (c.note) {
+      y += 8;
+      body += r(c.x + 20, y - 18, 340, c.note.length * 22 + 14, { rx: 10, fill: GLASS ? "rgba(24,24,27,0.05)" : C.soft, flat: true });
+      c.note.forEach((l) => {
+        const [abbr, rest] = l.split(" = ");
+        body += t(c.x + 34, y + 2, abbr, { size: 14, weight: 700 }) + t(c.x + 78, y + 2, rest, { size: 14, fill: C.muted });
+        y += 22;
+      });
+    }
     body += t(c.x + 20, 438, "Needs: " + c.need, { size: 13, fill: C.muted, weight: 600 });
     d.add(`phase${i + 1}`, body);
   });

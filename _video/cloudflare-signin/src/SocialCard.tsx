@@ -24,7 +24,7 @@ const SERVICES = [
 const STEPS = [
   { n: "1", ics: ["entra", "cloudflare"], title: "SSO", sub: "Sign in through Entra ID", color: "#1a7f37", bg: "#dafbe1" },
   { n: "2", ics: ["pim"], title: "PIM", sub: "No standing access", color: "#0969da", bg: "#ddf4ff" },
-  { n: "3", ics: ["ca", "devices"], title: "PAW", sub: "Optional: trusted device only", color: "#6639ba", bg: "#fbefff" },
+  { n: "3", ics: ["ca", "devices"], title: "PAW", sub: "Compliant device + GSA", color: "#6639ba", bg: "#fbefff" },
 ];
 
 const Icon: React.FC<{ name: string; size: number }> = ({ name, size }) => (
