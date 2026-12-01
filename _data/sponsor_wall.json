@@ -267,12 +267,6 @@
       "initials": "PS"
     },
     {
-      "name": "CloudNovum",
-      "url": null,
-      "image": null,
-      "initials": "C"
-    },
-    {
       "name": "Langtech Inc.",
       "url": "https://www.langtech.com/",
       "image": "/assets/images/sponsors/63bb0a0b9200a5c4393e.webp",
@@ -295,6 +289,12 @@
       "url": "https://www.btguk.com/",
       "image": "/assets/images/sponsors/07a1373bbcfcb08abed4.webp",
       "initials": "B"
+    },
+    {
+      "name": "CLOUDNOVUM",
+      "url": "https://www.cloudnovum.com/",
+      "image": "/assets/images/sponsors/512979d2224b2f961f7c.webp",
+      "initials": "C"
     }
   ],
   "github": [
