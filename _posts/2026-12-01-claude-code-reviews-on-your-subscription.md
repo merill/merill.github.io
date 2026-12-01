@@ -32,7 +32,7 @@ An API key isn't wrong. It's just a separate bill, charged per token, on top of 
 
 ## The fix: review in two places, both on the subscription
 
-![The API key way is crossed out. Instead: before the PR, the Claude Code session runs a code-review skill and /security-review, fixes findings and opens the PR. After the PR opens, claude-code-action runs with CLAUDE_CODE_OAUTH_TOKEN and posts inline comments. Both run on the Claude subscription.](/images/uploads/2026/claude-subscription-review-flow.gif)
+![The API key way is crossed out. Instead: before the PR, the Claude Code session runs the built-in /code-review and /security-review, fixes findings and opens the PR. After the PR opens, claude-code-action runs with CLAUDE_CODE_OAUTH_TOKEN and posts inline comments. Both run on the Claude subscription.](/images/uploads/2026/claude-subscription-review-flow.gif)
 
 *[Static version of this diagram](/images/uploads/2026/claude-subscription-review-flow.png)*
 
@@ -52,8 +52,8 @@ Run two reviews on the branch's changes against `main` and deal with what they
 find before you open the PR (or push to a PR for review). They run in the
 session, on the signed-in Claude account; no API key is involved.
 
-1. **Code review:** the [code-review](.claude/skills/code-review/SKILL.md) skill,
-   with `main`'s merge-base as the fixed point.
+1. **Code review:** the built-in `/code-review` command, against `main`'s
+   merge-base (`/code-review main...HEAD`).
 2. **Security review:** the built-in `/security-review` command.
 
 Fix real findings in the branch. List the findings you did not fix in the PR
@@ -64,8 +64,9 @@ PR opens; these reviews come first so it has less to find.
 
 A few things I learned writing it:
 
-- **`/security-review` is built into Claude Code.** You don't need to install anything for the security half.
-- **The code review can be any skill you like.** Mine lives in `.claude/skills/code-review/` and checks the diff along two axes: does it follow the repo's documented standards, and does it do what the issue or spec asked for. If you don't have one, start with the [code-review plugin](https://github.com/anthropics/claude-code) that the GitHub workflow below uses.
+- **Both reviews are built into Claude Code.** [`/code-review`](https://code.claude.com/docs/en/code-review-local) (alias `/review`) checks the diff for correctness bugs and follows your `CLAUDE.md`. [`/security-review`](https://code.claude.com/docs/en/commands) checks it for vulnerabilities. Nothing to install, and both work on any plan.
+- **You need both.** `/security-review` only looks for vulnerabilities, and `/code-review` doesn't list security among its checks.
+- **Don't name a custom skill `code-review`.** I had one, and a project skill with that name takes over the `/code-review` command, so sessions never reached the built-in one. If you want extra checks, such as "does this match the issue?", give the skill its own name and list it as a third step.
 - **Pin the fixed point.** "Against `main`'s merge-base" stops the review from wandering into code the branch didn't touch.
 - **Make unfixed findings visible.** The **Review notes** heading means a finding the agent decided not to fix still reaches the reviewer, with a reason. Nothing gets quietly dropped.
 - **Skip docs-only changes.** Running two reviews on a typo fix wastes your usage limits.
@@ -144,13 +145,14 @@ Don't make this a required check. It comments; it never approves or blocks.
 - **It uses your plan's limits.** Every review counts against your subscription's usage, the same as using Claude Code yourself. On a busy repo, watch for rate limits.
 - **The token is yours.** `CLAUDE_CODE_OAUTH_TOKEN` is tied to one person's account. Keep it as a **repository** secret on your own repos, not an organisation secret shared across a team's repos. If a team shares the reviews, use an API key.
 - **Treat the token like a password.** Anyone who can read the secret can use your subscription. Rotate it with `claude setup-token` if you think it has leaked.
+- **Team or Enterprise plan?** Anthropic also runs a managed [Code Review](https://code.claude.com/docs/en/code-review) service that an organisation Owner turns on for GitHub repos. This post is for everyone else.
 - **The Claude Security plugin is still worth having locally.** Run `/claude-security` in a session when you want a deeper scan or a threat model. It runs on your subscription there too. It's only the GitHub Action that needs the key.
 
 ## Summary
 
 | | API key way | Subscription way |
 | --- | --- | --- |
-| Before the PR | Nothing | `code-review` skill + `/security-review` in the session, findings fixed |
+| Before the PR | Nothing | `/code-review` + `/security-review` in the session, findings fixed |
 | After the PR | Review action with `ANTHROPIC_API_KEY` | `claude-code-action` with `CLAUDE_CODE_OAUTH_TOKEN` |
 | Billing | Per token, on top of your plan | Included in your Claude subscription |
 | Set-up | Console account, billing, key | One `CLAUDE.md` section, one workflow, one token |
@@ -159,6 +161,8 @@ If you already pay for Claude, you already pay for code review. Point it at your
 
 ## References
 
+- [Claude Code: Review locally with /code-review](https://code.claude.com/docs/en/code-review-local)
+- [Claude Code: Commands](https://code.claude.com/docs/en/commands)
 - [Claude Code: Claude Security plugin](https://code.claude.com/docs/en/claude-security)
 - [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action)
 - [anthropics/claude-code (code-review plugin)](https://github.com/anthropics/claude-code)
