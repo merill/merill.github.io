@@ -34,7 +34,7 @@ An API key isn't wrong. It's just a separate bill, charged per token, on top of 
 
 ![The API key way is crossed out. Instead: before the PR, the Claude Code session runs a code-review skill and /security-review, fixes findings and opens the PR. After the PR opens, claude-code-action runs with CLAUDE_CODE_OAUTH_TOKEN and posts inline comments. Both run on the Claude subscription.](/images/uploads/2026/claude-subscription-review-flow.gif)
 
-*[Static version of this diagram](/images/uploads/2026/claude-subscription-review-flow.svg)*
+*[Static version of this diagram](/images/uploads/2026/claude-subscription-review-flow.png)*
 
 1. **Before the PR, in the Claude Code session.** The session that wrote the change reviews it, fixes what it finds, and only then opens the PR. This runs on whatever account Claude Code is signed in with: your subscription.
 2. **After the PR opens, in GitHub Actions.** `claude-code-action` reviews the PR and posts inline comments. It authenticates with `CLAUDE_CODE_OAUTH_TOKEN`, a token tied to your subscription, not an API key.
