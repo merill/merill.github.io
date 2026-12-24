@@ -12,59 +12,59 @@ psgallery:
   Maester:
     downloads: 624960
     display: "625k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   EntraExporter:
     downloads: 322269
     display: "322k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   "Uninstall-Graph":
     downloads: 6715
     display: "6.7k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   MSIdentityTools:
     downloads: 471816
     display: "472k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   ZeroTrustAssessment:
     downloads: 108945
     display: "109k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
 
 cloudflare:
   # Cloudflare pageViews summed over the last 30 days.
   "maester.dev":
-    pageviews: 705246
-    display: "705k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 716460
+    display: "716k"
+    updated: "2026-12-24T03:07:32Z"
   "cmd.ms":
-    pageviews: 120075
-    display: "120k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 117359
+    display: "117k"
+    updated: "2026-12-24T03:07:32Z"
   "getyako.com":
-    pageviews: 26441
+    pageviews: 26135
     display: "26k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   "bluesky.ms":
-    pageviews: 4818
-    display: "4.8k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 4927
+    display: "4.9k"
+    updated: "2026-12-24T03:07:32Z"
   "lokka.dev":
-    pageviews: 13491
-    display: "13k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 13589
+    display: "14k"
+    updated: "2026-12-24T03:07:32Z"
   "graph.pm":
-    pageviews: 9724
-    display: "9.7k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 10278
+    display: "10k"
+    updated: "2026-12-24T03:07:32Z"
   "vscodemcp.com":
-    pageviews: 26017
+    pageviews: 26077
     display: "26k"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
   "cybersecpods.com":
-    pageviews: 191408
-    display: "191k"
-    updated: "2026-12-23T03:07:15Z"
+    pageviews: 192364
+    display: "192k"
+    updated: "2026-12-24T03:07:32Z"
   "graphpermissions.merill.net":
-    pageviews: 5372464
+    pageviews: 5398213
     display: "5.4m"
-    updated: "2026-12-23T03:07:15Z"
+    updated: "2026-12-24T03:07:32Z"
